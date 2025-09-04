@@ -1,3 +1,5 @@
 aws_region   = "ap-south-1"
 project_name = "bmisi_demo"
-key_name       = "my-existing-key"
+key_name     = "my-existing-key"
+bucket_name_policies = "bmisi-folder-policies-20250904-def456"
+bucket_name_static  = "bmisi-static-site-20250904-abc123"

@@ -1,12 +1,12 @@
 resource "aws_instance" "web" {
   count                       = var.instance_count
-  ami                         = "ami-0a116fa7c861dd5f9"
+  ami                         = var.ami_id
   instance_type               = var.instance_type
   subnet_id                   = var.subnet_id
   vpc_security_group_ids      = [aws_security_group.webapp.id]
   associate_public_ip_address = true
   key_name                    = var.key_pair_name
- 
+
 }
 
 
@@ -18,7 +18,7 @@ resource "aws_security_group" "webapp" {
 
 resource "aws_vpc_security_group_ingress_rule" "ssh_22" {
   security_group_id = aws_security_group.webapp.id
-  cidr_ipv4         = "0.0.0.0/0"   # élesben szűkítsd!
+  cidr_ipv4         = "0.0.0.0/0" # élesben szűkítsd!
   ip_protocol       = "tcp"
   from_port         = 22
   to_port           = 22
